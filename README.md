@@ -2,6 +2,10 @@
 
 A small, deniable file vault for Android and iOS, built with React Native, Expo Router and TypeScript.
 
+[![Watch: Cube explained, 1:41. A plain-language story, then the technical details](docs/media/cube-explained-poster.jpg)](docs/media/cube-explained.mp4)
+
+**[Watch the 1:41 explainer](docs/media/cube-explained.mp4)** (MP4, 4.3 MB, narrated with subtitles): what Cube does in plain words, then how it works under the hood.
+
 Three PINs, one keypad:
 
 | PIN | What happens |
