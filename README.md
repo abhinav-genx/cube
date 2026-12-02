@@ -71,7 +71,7 @@ Slot order and the vault directory names (`0`/`1`) are chosen at random during s
 Builds are attached to each [GitHub release](https://github.com/abhinav-genx/cube/releases). Read the status note above first: Cube is unaudited and has not yet been tested on a physical phone.
 
 - **Android** (8 or later, with a screen lock set): download `Cube-<version>.apk`, allow installs from your browser or file manager when Android asks, and open it. The APK is signed with Cube's release key; its SHA-256 certificate fingerprint is in the release notes, and `apksigner verify --print-certs Cube-<version>.apk` shows it. Updates must carry the same key.
-- **iOS** (15.1 or later): `Cube-<version>-unsigned.ipa` is not signed, so it does not install by tapping it. Sideload it with [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io), which sign it with your own Apple ID (a free Apple ID's signature lasts 7 days, then the app has to be refreshed).
+- **iOS** (16.4 or later): `Cube-<version>-unsigned.ipa` is not signed, so it does not install by tapping it. Sideload it with [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io), which sign it with your own Apple ID (a free Apple ID's signature lasts 7 days, then the app has to be refreshed).
 
 Check a download against the SHA-256 checksum in the release notes (`shasum -a 256 <file>`).
 
@@ -87,7 +87,7 @@ npx expo prebuild          # generates ios/ and android/ (git-ignored)
 npx expo run:android       # or: npx expo run:ios
 ```
 
-Requirements: Node 20+, a device or emulator **with a lock screen (and ideally biometrics) set up**, Android 8+ with hardware-backed Keystore, iOS 15.1+. Without a lock screen, setup fails with "Check that a device lock screen is set".
+Requirements: Node 20+, a device or emulator **with a lock screen (and ideally biometrics) set up**, Android 8+ with hardware-backed Keystore, iOS 16.4+. Without a lock screen, setup fails with "Check that a device lock screen is set".
 
 For a release build: `npx expo run:android --variant release` / `npx expo run:ios --configuration Release`, or `eas build`. Do not ship debug builds — they expose the dev menu and Hermes heap. Android release builds are signed with your own key, never the debug key (`plugins/withReleaseSigning.js` stops a release build without one): set `CUBE_RELEASE_STORE_FILE`, `CUBE_RELEASE_STORE_PASSWORD`, `CUBE_RELEASE_KEY_ALIAS` and `CUBE_RELEASE_KEY_PASSWORD`, then `cd android && ./gradlew assembleRelease`. An unsigned iOS archive for sideloading: `xcodebuild -workspace ios/Cube.xcworkspace -scheme Cube -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO build`, then zip `Cube.app` inside a `Payload/` folder as `Cube.ipa`.
 
